@@ -8,7 +8,10 @@ byteorder = "1.5.0"
 derive_more = { version = "2.0.1", features = ["display"] }
 futures-util = "0.3.31"
 maplit = "1.0.2"
-openraft = { git = "https://github.com/databendlabs/openraft.git", rev = "af54d69accf9d0fb9daff0239d79a98ade57053f", features = ["serde"] }
+# openraft = af54d69 + cherry-pick 1d5cc706 ("fix: return an error instead of hanging
+# on a dropped responder") — fixes recv_msg's unbounded join_core_task that turns a
+# dropped write-completion responder into a permanent silent client_write hang.
+openraft = { git = "https://github.com/ZhenXunGe/openraft.git", rev = "33b04314ac07ae5cf87815d3a43ba08671657581", features = ["serde"] }
 prost = "0.14.1"
 rocksdb = { version = "0.24.0", default-features = false, features = ["bindgen-runtime"] }
 serde = "1.0.228"
